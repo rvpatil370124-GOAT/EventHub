@@ -1,0 +1,14 @@
+========== EVENTHUB SUMMARY ==========
+
+Total Events: 5
+Free Events: 2
+Paid Events: 3
+Total Available Seats: 428
+
+Category-wise Summary:
+Hackathons: 1
+Workshops: 2
+Competitions: 1
+Seminars: 1
+
+======================================

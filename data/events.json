@@ -1,0 +1,67 @@
+[
+  {
+    "id": 1,
+    "name": "CodeFest 2027",
+    "category": "Hackathon",
+    "location": "Pune",
+    "date": "2027-02-15",
+    "duration": "24 Hours",
+    "price": 0,
+    "totalSeats": 100,
+    "availableSeats": 75,
+    "organizer": "Tech Club",
+    "description": "Build Innovative Solutions"
+  },
+  {
+    "id": 2,
+    "name": "AI Innovation Challenge",
+    "category": "Competition",
+    "location": "Mumbai",
+    "date": "2026-12-25",
+    "duration": "48 Hours",
+    "price": 199,
+    "totalSeats": 150,
+    "availableSeats": 79,
+    "organizer": "Elite Club",
+    "description": "The technical, operational, ethical, and strategic roadblocks that keep organizations from turning AI ideas into reliable, scalable real-world products"
+  },
+  {
+    "id": 3,
+    "name": "Design Thinking Summit",
+    "category": "Workshop",
+    "location": "Bengaluru",
+    "date": "2027-03-08",
+    "duration": "6 Hours",
+    "price": 499,
+    "totalSeats": 80,
+    "availableSeats": 52,
+    "organizer": "Creative Minds",
+    "description": "A hands-on workshop exploring human-centered design and rapid prototyping"
+  },
+  {
+    "id": 4,
+    "name": "Startup Connect 2027",
+    "category": "Seminars",
+    "location": "Hyderabad",
+    "date": "2027-04-12",
+    "duration": "5 Hours",
+    "price": 0,
+    "totalSeats": 200,
+    "availableSeats": 134,
+    "organizer": "Founders Network",
+    "description": "Meet founders, investors, and builders for an evening of ideas and collaboration"
+  },
+  {
+    "id": 5,
+    "name": "Cloud Computing Bootcamp",
+    "category": "Workshop",
+    "location": "Chennai",
+    "date": "2027-05-20",
+    "duration": "2 Days",
+    "price": 999,
+    "totalSeats": 120,
+    "availableSeats": 88,
+    "organizer": "CloudWorks Academy",
+    "description": "Learn cloud architecture fundamentals through guided labs and practical exercises"
+  }
+]
