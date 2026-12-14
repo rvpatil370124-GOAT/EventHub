@@ -1,0 +1,132 @@
+<style>
+  .event-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #303a33;
+    border-radius: 5px;
+    background: #171c19;
+    transition:
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+  .event-card:hover {
+    border-color: #78866c;
+    transform: translateY(-3px);
+  }
+  .event-card:focus-within {
+    outline: 2px solid #c4f06b;
+    outline-offset: 3px;
+  }
+  .event-card__art {
+    min-height: 118px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px;
+    background:
+      linear-gradient(135deg, rgba(196, 240, 107, 0.12), transparent 56%),
+      repeating-linear-gradient(
+        135deg,
+        transparent 0 17px,
+        rgba(243, 244, 237, 0.035) 17px 18px
+      ),
+      #202821;
+  }
+  .event-card__category {
+    margin: 0;
+    color: #c4f06b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .event-card__date {
+    flex: none;
+    padding: 5px 8px;
+    border: 1px solid rgba(243, 244, 237, 0.2);
+    border-radius: 3px;
+    color: #f3f4ed;
+    font-size: 11px;
+  }
+  .event-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 19px 18px 17px;
+  }
+  .event-card__title {
+    margin: 0 0 7px;
+    color: #f3f4ed;
+    font:
+      400 24px/1.12 Georgia,
+      "Times New Roman",
+      serif;
+    overflow-wrap: anywhere;
+  }
+  .event-card__location {
+    margin: 0;
+    color: #9da69f;
+    font-size: 13px;
+  }
+  .event-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 21px;
+    padding-top: 13px;
+    border-top: 1px solid #303a33;
+    color: #c5ccc6;
+    font-size: 12px;
+  }
+  .event-card__price {
+    color: #f3f4ed;
+    font-weight: 700;
+  }
+  .event-card__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 17px;
+    color: #c4f06b;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .event-card__link span:last-child {
+    font-size: 17px;
+    transition: transform 180ms ease;
+  }
+  .event-card__link:hover span:last-child {
+    transform: translate(3px, -2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .event-card,
+    .event-card__link span:last-child {
+      transition: none;
+    }
+  }
+</style>
+
+<article class="event-card">
+  <div class="event-card__art">
+    <p class="event-card__category">{%CATEGORY%}</p>
+    <time class="event-card__date">{%DATE%}</time>
+  </div>
+  <div class="event-card__body">
+    <h3 class="event-card__title">{%NAME%}</h3>
+    <p class="event-card__location">
+      {%LOCATION%} <span aria-hidden="true">·</span> Hosted by {%ORGANIZER%}
+    </p>
+    <div class="event-card__meta">
+      <span>{%AVAILABLE_SEATS%} / {%TOTAL_SEATS%} seats left</span>
+      <span class="event-card__price">{%PRICE%}</span>
+    </div>
+    <a class="event-card__link" href="/event?id={%ID%}">
+      <span>View event details</span><span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>

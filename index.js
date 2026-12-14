@@ -3,6 +3,8 @@
 const fs = require("fs");
 const path = require("path");
 const http = require("http");
+const url = require("url");
+const replaceTemplate = require("./modules/replaceTemplate");
 
 const PORT = 3000;
 const HOST = "127.0.0.1";
@@ -10,7 +12,30 @@ const HOST = "127.0.0.1";
 const eventsFilePath = path.join(__dirname, "data", "events.json");
 const summaryFilePath = path.join(__dirname, "data", "summary.txt");
 
+const overviewTemplateFilePath = path.join(
+  __dirname,
+  "templates",
+  "template-overview.html",
+);
+
+const cardTemplateFilePath = path.join(
+  __dirname,
+  "templates",
+  "template-card.html",
+);
+
+const eventTemplateFilePath = path.join(
+  __dirname,
+  "templates",
+  "template-event.html",
+);
+
 const eventData = fs.readFileSync(eventsFilePath, "utf-8");
+
+// Reading templates files
+const templateOverview = fs.readFileSync(overviewTemplateFilePath, "utf-8");
+const templateCard = fs.readFileSync(cardTemplateFilePath, "utf-8");
+const templateEvent = fs.readFileSync(eventTemplateFilePath, "utf-8");
 
 // Convert JSON into JavaScript objects
 const events = JSON.parse(eventData);
@@ -72,10 +97,10 @@ Seminars: ${seminarsCount}
 ======================================`;
 
 const stats = {
-  "Total Events": totalEvents,
-  "Free Events": freeEvents,
-  "Paid Events": paidEvents,
-  "Total Available Seats": totalAvailableSeats,
+  totalEvents,
+  freeEvents,
+  paidEvents,
+  totalAvailableSeats,
   hackathons: hackathonsCount,
   workshops: workshopsCount,
   competitions: competitionsCount,
@@ -89,62 +114,101 @@ fs.writeFile(summaryFilePath, summary, "utf-8", (error) => {
 });
 
 const server = http.createServer((req, res) => {
-  const pathName = req.url;
+  const { query, pathname } = url.parse(req.url, true);
 
-  if (pathName === "/") {
-    res.end("Welcome to EventHub");
-  } else if (pathName === "/about") {
-    res.end("About EventHub");
-  } else if (pathName === "/api/events") {
+  if (pathname === "/" || pathname === "/overview" || pathname === "/events") {
+    res.writeHead(200, {
+      "Content-type": "text/html; charset=utf-8",
+    });
+    const cardsHtml = events
+      .map((el) => replaceTemplate(templateCard, el))
+      .join("");
+    const output = templateOverview.replace("{%EVENT_CARDS%}", cardsHtml);
+    res.end(output);
+
+    // event pages
+  } else if (pathname === "/event") {
+    const id = Number(query.id);
+
+    if (
+      typeof query.id !== "string" ||
+      query.id.trim() === "" ||
+      !Number.isSafeInteger(id) ||
+      id < 0
+    ) {
+      res.writeHead(400, {
+        "Content-type": "text/html; charset=utf-8",
+      });
+      res.end("<h1>Invalid Event ID</h1>");
+      return;
+    }
+
+    // Find the event by its unique ID
+    const event = events.find((e) => e.id === id);
+
+    if (!event) {
+      res.writeHead(404, {
+        "Content-type": "text/html; charset=utf-8",
+      });
+      res.end("<h1>Page not found</h1>");
+      return;
+    }
+
+    res.writeHead(200, {
+      "Content-type": "text/html; charset=utf-8",
+    });
+    const output = replaceTemplate(templateEvent, event);
+    res.end(output);
+  } else if (pathname === "/api/events") {
     res.writeHead(200, {
       "Content-type": "application/json",
     });
     res.end(eventData);
-  } else if (pathName === "/api/hackathons") {
+  } else if (pathname === "/api/hackathons") {
     res.writeHead(200, {
       "Content-type": "application/json",
     });
     const hackathonData = events.filter((e) => e.category === "Hackathon");
     //Converts JavaScript array into JSON text, which HTTP can send
     res.end(JSON.stringify(hackathonData));
-  } else if (pathName === "/api/workshops") {
+  } else if (pathname === "/api/workshops") {
     res.writeHead(200, {
       "Content-type": "application/json",
     });
     const workshopData = events.filter((e) => e.category === "Workshop");
     res.end(JSON.stringify(workshopData));
-  } else if (pathName === "/api/competitions") {
+  } else if (pathname === "/api/competitions") {
     res.writeHead(200, {
       "Content-type": "application/json",
     });
     const competitionData = events.filter((e) => e.category === "Competition");
     res.end(JSON.stringify(competitionData));
-  } else if (pathName === "/api/seminars") {
+  } else if (pathname === "/api/seminars") {
     res.writeHead(200, {
       "Content-type": "application/json",
     });
     const seminarData = events.filter((e) => e.category === "Seminars");
     res.end(JSON.stringify(seminarData));
-  } else if (pathName === "/api/free-events") {
+  } else if (pathname === "/api/free-events") {
     res.writeHead(200, {
       "Content-type": "application/json",
     });
     const freeEventsList = events.filter((e) => e.price === 0);
     res.end(JSON.stringify(freeEventsList));
-  } else if (pathName === "/api/paid-events") {
+  } else if (pathname === "/api/paid-events") {
     res.writeHead(200, {
       "Content-type": "application/json",
     });
     const paidEventsList = events.filter((e) => e.price > 0);
     res.end(JSON.stringify(paidEventsList));
-  } else if (pathName === "/api/stats") {
+  } else if (pathname === "/api/stats") {
     res.writeHead(200, {
       "Content-type": "application/json",
     });
     res.end(JSON.stringify(stats));
   } else {
     res.writeHead(404, {
-      "Content-type": "text/html",
+      "Content-type": "text/html; charset=utf-8",
     });
     res.end("<h1>Page not found</h1>");
   }
